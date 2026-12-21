@@ -12,6 +12,21 @@ const isMedia = t => /^(img|video):/.test(t);
 const proj = slug => PROJECTS.find(p => p.slug === slug);
 const cover = p => p.cover || (proj(p.project) || {}).img || "assets/img/blog-cover.svg";
 const curOf = pg => pg === "post" ? "blog" : pg;
+const fmtT = s => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); };
+const splitTitle = s => { const q = s.match(/^(.*) by (.+)$/); return q ? [q[1], q[2]] : [s, ""]; };
+const coverOf = i => {
+  const t = TRACKS[i]; if (t && t.cover) return t.cover;
+  const h = (i * 47 + 210) % 360;
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${h},70%,45%)'/><stop offset='1' stop-color='hsl(${h + 40},70%,65%)'/></linearGradient></defs><rect width='100' height='100' fill='url(#g)'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' fill-opacity='.85'>&#9834;</text></svg>`);
+};
+/* Cover bulat berputar di header dan footer mengikuti lagu yang diputar */
+function syncNow() {
+  if (!window.PLAYER) return;
+  const c = coverOf(PLAYER.index), n = $("#npname");
+  document.querySelectorAll(".disc").forEach(im => { if (im.getAttribute("src") !== c) im.src = c; im.classList.toggle("spin", PLAYER.playing); });
+  if (n) n.textContent = TRACKS[PLAYER.index].title;
+}
+addEventListener("player", syncNow);
 
 /* Dock navigasi kiri */
 const links = [["index.html", "Beranda", "home"], ["experience.html", "Pengalaman", "experience"], ["blog.html", "Blog", "blog"], ["websites.html", "Website", "websites"], ["contact.html", "Kontak", "contact"]];
@@ -42,12 +57,12 @@ $("#top").innerHTML = `<div class="wrap"><div class="hl"><a class="brand" href="
 </div>
 <div class="right">
 <div class="player" id="player" role="group" aria-label="Pemutar musik">
-  <a class="ptitle" id="ptitle" href="playlist.html" title="Lihat semua lagu"><span></span></a>
+  <a class="ptitle" id="ptitle" href="playtrack.html" title="Buka Playtrack"><img class="disc" alt="" src=""><span class="tw"><span></span></span></a>
   ${pbtn("pprev", "Lagu sebelumnya", PI.prev)}${pbtn("pplay", "Putar musik", PI.play, "play")}${pbtn("pnext", "Lagu berikutnya", PI.next)}
   <div class="vol">${pbtn("pvol", "Volume", PI.vol)}<div class="vpop"><div class="vbox"><div class="vtrack" id="vtrack" role="slider" tabindex="0" aria-label="Atur volume" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><div class="vfill" id="vfill"></div><div class="vthumb" id="vthumb"></div></div><output class="vnum" id="vnum">60</output></div></div></div>
 </div>
 <button class="theme" id="theme" aria-label="Ganti mode terang atau gelap"></button></div></div>`;
-$("#foot").innerHTML = `<div class="wrap"><p>© ${new Date().getFullYear()} ${SITE.name}. </p>${socialsHTML()}</div>`;
+$("#foot").innerHTML = `<div class="wrap"><p>© ${new Date().getFullYear()} ${SITE.name}. </p><a class="np" href="playtrack.html" title="Buka Playtrack"><img class="disc" alt="" src=""><span class="npt"><small>Playtrack</small><b id="npname">Putar lagu</b></span></a>${socialsHTML()}</div>`;
 $("#theme").addEventListener("click", () => {
   const dark = root.classList.toggle("dark");
   try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
@@ -180,17 +195,59 @@ function route(initial) {
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   }
   if (page === "music") {
-    const box = $("#tracks");
-    const draw = () => {
-      const cur = window.PLAYER ? PLAYER.index : 0, on = window.PLAYER && PLAYER.playing;
-      box.innerHTML = TRACKS.map((t, i) => `<li><button class="trk ${i === cur ? "cur" : ""}" data-i="${i}" aria-label="Putar ${t.title}">
+    const list = $("#tracks"), bar = $("#pbar"), box = $("#ptlbox"), lines = $("#ptllines");
+    const IC = {
+      shuf: '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>',
+      rep: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/>'
+    };
+    const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    bar.innerHTML = `<div class="ptime"><span id="tcur">0:00</span><input id="pseek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posisi lagu"><span id="tdur">0:00</span></div>
+      <div class="prow">
+        <div class="pnow"><img id="pcov" class="cov" alt="" src=""><div><b id="pname"></b><small id="part"></small></div></div>
+        <div class="pctl"><button class="pbtn" id="bprev" aria-label="Lagu sebelumnya">${ic(PI.prev)}</button><button class="pill" id="bplay"></button><button class="pbtn" id="bnext" aria-label="Lagu berikutnya">${ic(PI.next)}</button></div>
+        <div class="pex"><button class="pbtn" id="bshuf" aria-label="Acak">${ic(IC.shuf)}</button><button class="pbtn" id="brep" aria-label="Ulangi">${ic(IC.rep)}</button></div>
+      </div>`;
+    const seek = $("#pseek"); let drag = false;
+    const drawList = () => {
+      const cur = PLAYER.index, on = PLAYER.playing;
+      list.innerHTML = TRACKS.map((t, i) => `<li><button class="trk ${i === cur ? "cur" : ""}" data-i="${i}" aria-label="Putar ${t.title}">
         <span class="n">${i === cur && on ? '<i class="eq"><b></b><b></b><b></b></i>' : String(i + 1).padStart(2, "0")}</span>
+        <img class="cov" src="${coverOf(i)}" alt="">
         <span class="tt">${t.title}</span><span class="st">${i === cur ? (on ? "Sedang diputar" : "Dijeda") : "Putar"}</span></button></li>`).join("");
     };
-    draw();
-    box.onclick = e => { const b = e.target.closest(".trk"); if (!b || !window.PLAYER) return; const n = +b.dataset.i; n === PLAYER.index ? PLAYER.toggle() : PLAYER.play(n); };
-    const h = () => { if (document.body.contains(box)) draw(); else removeEventListener("player", h); };
-    addEventListener("player", h);
+    const drawBar = () => {
+      const [nm, ar] = splitTitle(TRACKS[PLAYER.index].title), on = PLAYER.playing;
+      $("#pcov").src = coverOf(PLAYER.index); $("#pname").textContent = nm; $("#part").textContent = ar;
+      $("#bplay").innerHTML = ic(on ? PI.pause : PI.play) + `<span>${on ? "Pause" : "Play"}</span>`;
+      $("#bshuf").classList.toggle("on", PLAYER.shuffle);
+      const r = $("#brep"); r.classList.toggle("on", PLAYER.repeat !== "off"); r.dataset.m = PLAYER.repeat;
+      $("#ptltitle").textContent = TRACKS[PLAYER.index].title;
+    };
+    const setSeek = (t, d) => { seek.max = d || 100; seek.value = t; seek.style.setProperty("--p", (d ? t / d * 100 : 0) + "%"); $("#tcur").textContent = fmtT(t); $("#tdur").textContent = fmtT(d); };
+    const hl = (k, smooth = true) => {
+      const prev = lines.querySelector(".on"); if (prev) prev.classList.remove("on");
+      const el = k >= 0 && lines.querySelector(`[data-k="${k}"]`); if (!el) return;
+      el.classList.add("on"); box.scrollTo({ top: el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2, behavior: smooth ? "smooth" : "auto" });
+    };
+    const drawLyr = () => {
+      const L = PLAYER.lines;
+      lines.innerHTML = L.length ? L.map((l, k) => `<p data-k="${k}">${l.x}</p>`).join("") : '<p class="empty">Lirik belum ditambahkan untuk lagu ini.</p>';
+      hl(PLAYER.line, false);
+    };
+    const alive = () => document.body.contains(bar);
+    const onP = () => { if (!alive()) return gone(); drawList(); drawBar(); };
+    const onL = () => { if (!alive()) return gone(); drawLyr(); };
+    const onK = e => { if (!alive()) return gone(); hl(e.detail); };
+    const gone = () => { removeEventListener("player", onP); removeEventListener("lyrics", onL); removeEventListener("lyricline", onK); };
+    addEventListener("player", onP); addEventListener("lyrics", onL); addEventListener("lyricline", onK);
+    list.onclick = e => { const b = e.target.closest(".trk"); if (!b) return; const n = +b.dataset.i; n === PLAYER.index ? PLAYER.toggle() : PLAYER.play(n); };
+    lines.onclick = e => { const p = e.target.closest("p[data-k]"); if (p) PLAYER.seek(PLAYER.lines[+p.dataset.k].t); };
+    $("#bprev").onclick = () => PLAYER.prev(); $("#bnext").onclick = () => PLAYER.next(); $("#bplay").onclick = () => PLAYER.toggle();
+    $("#bshuf").onclick = () => PLAYER.toggleShuffle(); $("#brep").onclick = () => PLAYER.cycleRepeat();
+    seek.addEventListener("input", () => { drag = true; setSeek(+seek.value, PLAYER.duration); });
+    seek.addEventListener("change", () => { PLAYER.seek(+seek.value); drag = false; });
+    drawList(); drawBar(); drawLyr();
+    (function loop() { if (!alive()) return; if (!drag) setSeek(PLAYER.time, PLAYER.duration); requestAnimationFrame(loop); })();
   }
   if (!initial) reveal();
 }
@@ -238,9 +295,9 @@ function player() {
   a.volume = typeof saved.v === "number" ? Math.max(0, Math.min(1, saved.v)) : 0.6;
   const save = () => { try { localStorage.setItem("player", JSON.stringify({ i, t: a.currentTime, v: a.volume, playing: !a.paused })); } catch (e) {} };
   const label = () => {
-    const t = $("#ptitle"), s = t.firstElementChild;
+    const t = $("#ptitle"), w = t.querySelector(".tw"), s = w.firstElementChild;
     s.textContent = TRACKS[i].title; t.classList.remove("m");
-    requestAnimationFrame(() => { const d = t.clientWidth - 32 - s.scrollWidth; if (d < 0) { s.style.setProperty("--d", d + "px"); t.classList.add("m"); } });
+    requestAnimationFrame(() => { const d = w.clientWidth - s.scrollWidth; if (d < 0) { s.style.setProperty("--d", d + "px"); t.classList.add("m"); } });
   };
 
   /* Slider volume buatan sendiri: bisa mentok 0 dan 100, tetap terbuka selama digeser */
@@ -275,6 +332,7 @@ function player() {
     return out.sort((p, q) => p.t - q.t);
   };
   const showLine = k => {
+    dispatchEvent(new CustomEvent("lyricline", { detail: k }));
     const chip = $("#lcur"), t = $("#ltxt"), box = $("#lbox"), lines = $("#llines");
     t.textContent = L.length ? (k >= 0 ? L[k].x : "\u266A") : "Lirik belum ditambahkan";
     chip.classList.remove("in"); void chip.offsetWidth; chip.classList.add("in");
@@ -292,6 +350,7 @@ function player() {
   const setLyrics = () => {
     L = parseLrc(TRACKS[i].lrc); li = -2;
     $("#llines").innerHTML = L.map((l, k) => `<p data-k="${k}">${l.x}</p>`).join("");
+    dispatchEvent(new Event("lyrics"));
     $("#lyrics").classList.toggle("none", !L.length); update(); if (li === -2) { li = -1; showLine(-1); }
   };
   $("#llines").addEventListener("click", e => {
@@ -306,15 +365,31 @@ function player() {
   if (saved.t) a.addEventListener("loadedmetadata", () => { a.currentTime = saved.t; }, { once: true });
   a.addEventListener("play", () => { icon("pplay", PI.pause); $("#pplay").setAttribute("aria-label", "Jeda musik"); emit(); });
   a.addEventListener("pause", () => { icon("pplay", PI.play); $("#pplay").setAttribute("aria-label", "Putar musik"); save(); emit(); });
-  a.addEventListener("ended", () => load(i + 1, true));
+  let shuffle = false, repeat = "all";
+  const next = () => {
+    if (shuffle && TRACKS.length > 1) { let n; do { n = Math.floor(Math.random() * TRACKS.length); } while (n === i); load(n, true); } else load(i + 1, true);
+  };
+  const prev = () => { if (a.currentTime > 3) { a.currentTime = 0; update(); } else load(i - 1, true); };
+  a.addEventListener("ended", () => {
+    if (repeat === "one") { a.currentTime = 0; a.play().catch(() => {}); }
+    else if (repeat === "off" && !shuffle && i === TRACKS.length - 1) { emit(); }
+    else next();
+  });
   a.addEventListener("timeupdate", () => { if (Date.now() - lastSave > 1500) { lastSave = Date.now(); save(); } });
   const toggle = () => a.paused ? a.play().catch(() => {}) : a.pause();
   $("#pplay").addEventListener("click", toggle);
-  $("#pprev").addEventListener("click", () => load(i - 1, true));
-  $("#pnext").addEventListener("click", () => load(i + 1, true));
+  $("#pprev").addEventListener("click", prev);
+  $("#pnext").addEventListener("click", next);
   document.addEventListener("click", e => { if (!e.target.closest(".vol")) vol.classList.remove("open"); });
   addEventListener("pagehide", save);
-  window.PLAYER = { get index() { return i; }, get playing() { return !a.paused; }, play: n => load(n, true), toggle };
+  window.PLAYER = {
+    get index() { return i; }, get playing() { return !a.paused; }, get time() { return a.currentTime; },
+    get duration() { return isFinite(a.duration) ? a.duration : 0; }, get lines() { return L; }, get line() { return li; },
+    get shuffle() { return shuffle; }, get repeat() { return repeat; },
+    play: n => load(n, true), toggle, next, prev, seek: t => { a.currentTime = t; update(); },
+    toggleShuffle: () => { shuffle = !shuffle; emit(); }, cycleRepeat: () => { repeat = { all: "one", one: "off", off: "all" }[repeat]; emit(); }
+  };
+  syncNow();
   if (saved.playing) a.play().catch(() => {});
 }
 
