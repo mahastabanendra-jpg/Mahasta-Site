@@ -403,9 +403,9 @@ const COUNTER_KEY = "mahastabanendra-site-visits";
 
 /* Halaman "Website": 5 kotak contoh. Ganti title, desc, img, dan url. */
 const WEBSITES = [
-  { title: "Website 1 (kosong)", desc: "Tulis deskripsi singkat tentang website ini di sini.", img: "assets/img/web-1.svg", url: "https://example.com" },
-  { title: "Website 2 (kosong)", desc: "Tulis deskripsi singkat tentang website ini di sini.", img: "assets/img/web-2.svg", url: "https://example.com" },
-  { title: "Website 3 (kosong)", desc: "Tulis deskripsi singkat tentang website ini di sini.", img: "assets/img/web-3.svg", url: "https://example.com" },
-  { title: "Website 4 (kosong)", desc: "Tulis deskripsi singkat tentang website ini di sini.", img: "assets/img/web-4.svg", url: "https://example.com" },
-  { title: "Website 5 (kosong)", desc: "Tulis deskripsi singkat tentang website ini di sini.", img: "assets/img/web-5.svg", url: "https://example.com" }
+  { title: "Website Simulasi ABM", desc: "Soal simulasi ABM, Silahkan dicoba.", img: "assets/img/abm.png", url: "https://abmbymahasta.vercel.app" },
+  { title: "Website Belajar KKTITL", desc: "Aku bikin ini malam sebelum ujian.", img: "assets/img/kktitl.png", url: "https://kktitlbymahasta.vercel.app" },
+  { title: "Website Belajar PPAN", desc: "sarasa SKS ppan.", img: "assets/img/ppan.png", url: "https://ppanbymahasta.vercel.app" },
+  { title: "Website Belajar PJOK", desc: "Materi PJOK.", img: "assets/img/pjok.png", url: "https://belajarpjok-eosin.vercel.app" },
+  { title: "Website Belajar Mulok", desc: "Materi Mulok.", img: "assets/img/mulok.png", url: "https://websitemulok.vercel.app" }
 ];
