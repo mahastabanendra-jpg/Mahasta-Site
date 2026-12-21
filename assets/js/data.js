@@ -109,7 +109,7 @@ const VIDEOS = [
 /* Lirik tersinkron (format LRC) untuk header kanan atas. Tulis atau tempel lirik di properti "lrc" milik lagu.
    Format tiap baris: [menit:detik.perseratus] teks. Contoh di bawah hanya template, bukan lirik asli lagunya.
    Lagu tanpa "lrc" menampilkan "Lirik belum ditambahkan". */
-const LRC_CONTOH = `[00:00.00] ♪
+const LRC_HW = `[00:00.00] ♪
 [00:03.35] Last night, all I think about is you
 [00:06.33] Don't stop, baby, you can walk through
 [00:09.32] Don't wanna, but I think about you
@@ -358,17 +358,143 @@ const LRC_OY = `[00:00.00] ♪
 [01:27.21] (Swaggy B on the beat)
 [01:31.07] (B-b-black Mayo)`;
 
+const LRC_SB = `[00:00.00] ♪
+[00:16.31]I'm tryna put you in the worst mood, ah
+[00:18.81]P1 cleaner than your church shoes, ah
+[00:21.22]Milli' point two just to hurt you, ah
+[00:23.89]All red Lamb' just to tease you, ah
+[00:26.56]None of these toys on lease too, ah
+[00:28.92]Made your whole year in a week too, yeah
+[00:31.53]Main bitch outta your league too, ah
+[00:34.25]Side bitch out of your league too, ah
+[00:37.00]House so empty, need a centerpiece
+[00:39.41]20 racks a table, cut from ebony
+[00:42.24]Cut that ivory into skinny pieces
+[00:44.30]Then she clean it with her face, man, I love my baby, ah
+[00:47.24]You talking money, need a hearing aid
+[00:49.82]You talking 'bout me, I don't see the shade
+[00:52.47]Switch up my style, I take any lane
+[00:54.61]I switch up my cup, I kill any pain
+[00:58.61]
+[01:01.03]Look what you've done
+[01:03.81]
+[01:06.12]I'm a motherfucking starboy
+[01:11.43]Look what you've done
+[01:14.27]
+[01:16.51]I'm a motherfucking starboy
+[01:18.05]Every day a nigga try to test me, ah
+[01:20.68]Every day a nigga try to end me, ah
+[01:23.00]Pull off in that Roadster SV, ah
+[01:25.88]Pockets overweight, getting hefty, ah
+[01:28.38]Coming for the king, that's a far cry, I
+[01:31.25]I come alive in the fall time, I
+[01:33.84]The competition, I don't really listen
+[01:35.59]I'm in the blue Mulsanne bumping New Edition
+[01:38.84]House so empty, need a centerpiece
+[01:41.41]20 racks a table, cut from ebony
+[01:43.89]Cut that ivory into skinny pieces
+[01:46.15]Then she clean it with her face, man, I love my baby, ah
+[01:49.02]You talking money, need a hearing aid
+[01:51.62]You talking 'bout me, I don't see the shade
+[01:54.24]Switch up my style, I take any lane
+[01:56.58]I switch up my cup, I kill any pain
+[02:00.52]
+[02:02.84]Look what you've done
+[02:05.62]
+[02:08.18]I'm a motherfucking starboy
+[02:11.61]
+[02:13.64]Look what you've done
+[02:18.34]I'm a motherfucking starboy
+[02:20.59]Let a nigga brag Pitt
+[02:21.99]Legend of the fall, took the year like a bandit
+[02:24.55]Bought mama a crib and a brand-new wagon
+[02:27.14]Now she hit the grocery shop looking lavish
+[02:29.62]Star Trek roof in that Wraith of Khan
+[02:32.13]Girls get loose when they hear this song
+[02:34.76]A hundred on the dash, get me close to God
+[02:36.96]We don't pray for love, we just pray for cars
+[02:40.95]House so empty, need a centerpiece
+[02:43.30]20 racks a table, cut from ebony
+[02:46.26]Cut that ivory into skinny pieces
+[02:48.00]Then she clean it with her face, man, I love my baby, ah
+[02:51.29]You talking money, need a hearing aid
+[02:53.66]You talking 'bout me, I don't see the shade
+[02:56.18]Switch up my style, I take any lane
+[02:58.47]I switch up my cup, I kill any pain
+[03:02.38]
+[03:05.12]Look what you've done
+[03:07.89]
+[03:10.02]I'm a motherfucking starboy
+[03:13.42]
+[03:15.47]Look what you've done
+[03:18.42]
+[03:20.46]I'm a motherfucking starboy
+[03:25.54]Look what you've done
+[03:28.62]
+[03:30.66]I'm a motherfucking starboy
+[03:35.91]Look what you've done
+[03:41.06]I'm a motherfucking starboy`;
+
+const LRC_TTP = `[00:00.00] ♪
+[00:29.90]I'm feeling rough, I'm feeling raw, I'm in the prime of my life
+[00:39.31]Let's make some music, make some money, find some models for wives
+[00:48.87]I'll move to Paris, shoot some heroin, and fuck with the stars
+[00:58.31]You man the island and the cocaine and the elegant cars
+[01:04.35] ♪
+[01:07.50]This is our decision, to live fast and die young
+[01:12.52]We've got the vision, now let's have some fun
+[01:18.19] ♪
+[01:26.63]Yeah, it's overwhelming
+[01:28.63]But what else can we do?
+[01:31.58]Get jobs in offices and wake up for the morning commute
+[01:36.91] ♪
+[01:45.84]Forget about our mothers and our friends
+[01:52.41]We're fated to pretend
+[01:58.54]To pretend
+[02:01.98]We're fated to pretend
+[02:08.08]To pretend
+[02:10.37] ♪
+[02:14.39]I'll miss the playgrounds and the animals and digging up worms
+[02:23.92]I'll miss the comfort of my mother and the weight of the world
+[02:33.42]I'll miss my sister, miss my father, miss my dog and my home
+[02:42.37]Yeah, I'll miss the boredom and the freedom and the time spent alone
+[02:48.09] ♪
+[02:51.82]But there's really nothing
+[02:54.42]Nothing we can do
+[02:56.75]Love must be forgotten
+[02:59.19]Life can always start up anew
+[03:02.55] ♪
+[03:10.80]The models will have children
+[03:13.22]We'll get a divorce
+[03:15.33]We'll find some more models
+[03:18.20]Everything must run it's course
+[03:22.13] ♪
+[03:29.86]We'll choke on our vomit
+[03:32.21]And that will be the end
+[03:36.59]We were fated to pretend
+[03:43.15]To pretend
+[03:46.48]We're fated to pretend
+[03:52.52]To pretend
+[03:54.70] ♪
+[03:56.62]I said a yeah, yeah, yeah
+[04:02.13]Yeah, yeah, yeah
+[04:06.82]Yeah, yeah, yeah
+[04:11.50]Yeah, yeah, yeah
+[04:14.32] `;
+
+
 
 
 const TRACKS = [
-  {title: "Heat Waves by Glass Animals", src: "assets/audio/Glass Animals - Heat Waves.mp3", lrc: LRC_CONTOH},
-  {title: "Wonderful Nothing by Glass Animals", src: "assets/audio/Glass Animals Wonderful Nothing.mp3", lrc: LRC_WN},
-  { title: "Oh Yuh by Kempachii", src: "assets/audio/Oh Yuh.mp3", lrc: LRC_OY },
-  { title: "Starboy by The Weeknd", src: "assets/audio/Starboy.mp3" },
-  { title: "MGMT - Time to Pretend by MGMT", src: "assets/audio/Time-to-Pretend.mp3" },
-  { title: "Cahaya Akan Datang by BRUTAL HC", src: "assets/audio/cahayaakandatang.mp3" },
-  { title: "Happy Life by mononaband", src: "assets/audio/happy_life.mp3" },
-  { title: "Discord Checkpoint by Exyl", src: "assets/audio/Discord_Checkpoint.mp3" },
+  {title: "Heat Waves by Glass Animals", src: "assets/audio/Glass Animals - Heat Waves.mp3", cover: "https://i.scdn.co/image/ab67616d0000b273712701c5e263efc8726b1464", lrc: LRC_HW},
+  {title: "Wonderful Nothing by Glass Animals", src: "assets/audio/Glass Animals Wonderful Nothing.mp3", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cd/57/49/cd574928-97af-234b-2099-539262e163ce/24UMGIM27646.rgb.jpg/3000x3000bb.webp", lrc: LRC_WN},
+  { title: "Oh Yuh by Kempachii", src: "assets/audio/Oh Yuh.mp3", cover: "https://i.scdn.co/image/ab67616d0000b2730336936f44b52bcb0afa72fa", lrc: LRC_OY },
+  { title: "Starboy by The Weeknd", src: "assets/audio/Starboy.mp3", cover: "https://i.scdn.co/image/ab67616d0000b2734718e2b124f79258be7bc452", lrc: LRC_SB },
+  { title: "MGMT - Time to Pretend by MGMT", src: "assets/audio/Time-to-Pretend.mp3", cover: "https://i.scdn.co/image/ab67616d0000b2737addf1f64798c10d3bd6b27c", lrc: LRC_TTP },
+  { title: "Cahaya Akan Datang by BRUTAL HC", src: "assets/audio/cahayaakandatang.mp3", cover: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84478c7277dcd0c7b8d2146ca6" },
+  { title: "Happy Life by mononaband", src: "assets/audio/happy_life.mp3", cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShI0jmiAjpYGhwAlaURtjd1WYqK--R2OjUlrPnowavGQA4Lc1kf0pkiyWK&s=10" },
+  { title: "Discord Checkpoint by Exyl", src: "assets/audio/Discord_Checkpoint.mp3", cover: "https://i.scdn.co/image/ab67616d0000b273873f0e4947b5a38011fd8c67" },
+  { title: "Discord Checkpoint 2 by Exyl", src: "assets/audio/Discord_Checkpoint2.mp3", cover: "https://i.ytimg.com/vi/bvAxCa6gQ-E/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCvSPwU4F9q4rUBpouW-alVaU7dNg" },
   
 ];
 
