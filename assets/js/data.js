@@ -189,109 +189,110 @@ const LRC_HW = `[00:00.00] ♪
 [03:27.84] Heat, heat waves, I'm swimming in a mirror`;
 
 const LRC_WN = `[00:00.00] ♪
-[00:13.78] Wonderful nothing
-[00:17.01] You just want something nice
-[00:20.32] You just want substance
-[00:23.42] I just want to cut out both your eyes
-[00:26.66] Wonderful nothing
-[00:29.81] You just want something kind
-[00:33.01] I want corruption
-[00:36.22] I think I'm the devil in disguise
-[00:39.49] Here's my state of mind:
-[00:42.62] Give me destruction
-[00:45.74] Tell me I'm scrumptious
-[00:49.03] I'm a fucking delight
+[00:13.78]Wonderful nothing
+[00:17.01]You just want something nice
+[00:20.32]You just want substance
+[00:23.42]I just want to cut out both your eyes
+[00:26.66]Wonderful nothing
+[00:29.81]You just want something kind
+[00:33.01]I want corruption
+[00:36.22]I think I'm the devil in disguise
+[00:39.49]Here's my state of mind:
+[00:42.62]Give me destruction
+[00:45.74]Tell me I'm scrumptious
+[00:49.03]I'm a fucking delight
 [00:53.50]
-[01:17.33] I come back in with a one-two
-[01:20.00] Sucker punch in the gut, here's a tissue
-[01:22.75] Truth hurts when it points right at you
-[01:25.05] Sit down now for some ground rules, thank you
-[01:28.08] Don't talk, that's it, just one
-[01:30.87] Do you think you can handle that much?
-[01:33.50] I've just come back to life
-[01:36.22] I'm here, I'm your little ray of sunshine
-[01:38.89] 
-[01:38.89] Your party's so damn tired
-[01:41.55]  pretty light, and
-[01:44.31] You're dressed up like a tiger
-[01:46.61] But you're a fly stuck in my eye, and
-[01:49.35] 's that face?
-[01:51.05] Oh you got some scrapes, but I'll pile-drive you anyway
-[01:54.41] And I hoped and I prayed
-[01:57.28] I kept on thinking it'd all change one day
-[02:00.47] Been a great gun fight
-[02:02.24]   drew blood
-[02:03.10] I set myself on fire
-[02:05.19] But you've had your time
-[02:07.96] Oh, you've had your time
-[02:10.38] Mmm
+[01:17.33]I come back in with a one-two
+[01:20.00]Sucker punch in the gut, here's a tissue
+[01:22.75]Truth hurts when it points right at you
+[01:25.05]Sit down now for some ground rules, thank you
+[01:28.08]Don't talk, that's it, just one
+[01:30.87]Do you think you can handle that much?
+[01:33.50]I've just come back to life
+[01:36.22]I'm here, I'm your little ray of sunshine
+[01:38.89]
+[01:38.89]Your party's so damn tired
+[01:41.55]Kinkiness pretty light, and
+[01:44.31]You're dressed up like a tiger
+[01:46.61]But you're a fly stuck in my eye, and
+[01:49.35]What's that face?
+[01:51.05]Oh you got some scrapes, but I'll pile-drive you anyway
+[01:54.41]And I hoped and I prayed
+[01:57.28]I kept on thinking it'd all change one day
+[02:00.47]Been a great gun fight
+[02:02.24]You drew blood
+[02:03.10]I set myself on fire
+[02:05.19]But you've had your time
+[02:07.96]Oh, you've had your time
+[02:10.38]Mmm
 [02:10.61]
-[02:10.61] Who are you talking to?
-[02:11.95] What your daddy do?
-[02:13.23] Oh, you poor boo boo
-[02:14.63] He's a lizard too
-[02:16.01] Hit the mini mart
-[02:17.27] Buy the bitter truth
-[02:18.71] Get a few ball gags
-[02:20.02] They're on three for two
-[02:21.38] Buy a better mood
-[02:22.74] Buy a point of view
-[02:24.10] Yours went off in June
-[02:25.44] 1992
-[02:26.75] Get some attitude
-[02:28.19] Get some nuance too
-[02:29.54] Get me solitude
-[02:30.84] And a good excuse when
-[02:32.69] 
-[02:32.85] I come back in with a one-two
-[02:35.48] Sucker punch in the gut, here's a tissue
-[02:38.24] Truth hurts when it points right at you
-[02:40.57] Sit down now for some ground rules, thank you
-[02:43.64] Don't talk, that's it, just one
-[02:46.36] Do you think you can handle that much?
-[02:49.06] I've just come back to life
-[02:51.77] I'm here, I'm your little ray of sunshine
-[02:54.44] 
-[03:05.58] Wonderful nothing
-[03:08.23] I just want something wrong
-[03:10.96] I want indulgence
-[03:13.64] I just want to make it out alive
-[03:16.33] Wonderful nothing
-[03:18.95] I want you to bury me alive
-[03:21.77] Put me in a dungeon
-[03:24.09] I come back in with a one-two
-[03:26.75] 
-[03:26.81] I come back in with a one-two
-[03:29.41] Sucker punch in the gut, here's a tissue
-[03:32.12] Truth hurts when it points right at you
-[03:34.52] Sit down now for some ground rules, thank you
-[03:37.54] Don't talk, that's it, just one
-[03:40.29] Do you think you can handle that much?
-[03:43.06] I've just come back to life
-[03:45.69] I'm here, I'm your little ray of sunshine
-[03:48.36] 
-[03:47.78] You got big ideas
-[03:49.03] They're as shit as you
-[03:50.42] Trying to self-combust
-[03:51.69] Just for an excuse
-[03:53.06] Say I might throw up
-[03:54.41] Just to leave the room
-[03:55.78] I'd say burn in hell
-[03:57.06] But they'd hate you too
-[03:58.64] 
-[03:58.82] In my mind I'm annotating you
-[04:01.15] What is that you're wearing?
-[04:02.56] Oh, it's too much booze
-[04:03.86]  Did your mum tell you close it when you chew?
-[04:06.58] Now scuttle home
-[04:07.93] Go and lick your wounds
-[04:09.24] 
-[04:09.24] I'm a fly inside of your facial goop
-[04:11.87] I'm a little hair sat inside your soup
-[04:15.01] There's the rub
-[04:15.98] Maybe I'm the fool
-[04:17.32] I'm trying to stop
-[04:18.62] But I still love you`;
+[02:10.61]Who are you talking to?
+[02:11.95]What your daddy do?
+[02:13.23]Oh, you poor boo boo
+[02:14.63]He's a lizard too
+[02:16.01]Hit the mini mart
+[02:17.27]Buy the bitter truth
+[02:18.71]Get a few ball gags
+[02:20.02]They're on three for two
+[02:21.38]Buy a better mood
+[02:22.74]Buy a point of view
+[02:24.10]Yours went off in June
+[02:25.44]1992
+[02:26.75]Get some attitude
+[02:28.19]Get some nuance too
+[02:29.54]Get me solitude
+[02:30.84]And a good excuse when
+[02:32.69]
+[02:32.85]I come back in with a one-two
+[02:35.48]Sucker punch in the gut, here's a tissue
+[02:38.24]Truth hurts when it points right at you
+[02:40.57]Sit down now for some ground rules, thank you
+[02:43.64]Don't talk, that's it, just one
+[02:46.36]Do you think you can handle that much?
+[02:49.06]I've just come back to life
+[02:51.77]I'm here, I'm your little ray of sunshine
+[02:54.44]
+[03:05.58]Wonderful nothing
+[03:08.23]I just want something wrong
+[03:10.96]I want indulgence
+[03:13.64]I just want to make it out alive
+[03:16.33]Wonderful nothing
+[03:18.95]I want you to bury me alive
+[03:21.77]Put me in a dungeon
+[03:24.09]I come back in with a one-two
+[03:26.75]
+[03:26.81]I come back in with a one-two
+[03:29.41]Sucker punch in the gut, here's a tissue
+[03:32.12]Truth hurts when it points right at you
+[03:34.52]Sit down now for some ground rules, thank you
+[03:37.54]Don't talk, that's it, just one
+[03:40.29]Do you think you can handle that much?
+[03:43.06]I've just come back to life
+[03:45.69]I'm here, I'm your little ray of sunshine
+[03:48.36]
+[03:47.78]You got big ideas
+[03:49.03]They're as shit as you
+[03:50.42]Trying to self-combust
+[03:51.69]Just for an excuse
+[03:53.06]Say I might throw up
+[03:54.41]Just to leave the room
+[03:55.78]I'd say burn in hell
+[03:57.06]But they'd hate you too
+[03:58.64]
+[03:58.82]In my mind I'm annotating you
+[04:01.15]What is that you're wearing?
+[04:02.56]Oh, it's too much booze
+[04:03.86]Did your mum tell you close it when you chew?
+[04:06.58]Now scuttle home
+[04:07.93]Go and lick your wounds
+[04:09.24]
+[04:09.24]I'm a fly inside of your facial goop
+[04:11.87]I'm a little hair sat inside your soup
+[04:15.01]There's the rub
+[04:15.98]Maybe I'm the fool
+[04:17.32]I'm trying to stop
+[04:18.62]But I still love you
+[04:21.31] `;
 
 const LRC_OY = `[00:00.00] ♪
 [00:02.83] (Swaggy B on the beat)
@@ -608,10 +609,62 @@ const LRC_ISS = `[00:00.00]
 [03:45.98]I'm still standing (Yeah, yeah, yeah)
 [03:50.14] `;
 
+const LRC_G = `[00:00.00] 
+[00:12.43]Alright, come close
+[00:17.94]Let me show you everything I know
+[00:22.79]A jungle slang
+[00:28.36]Spinnin' round my head, and I stare
+[00:33.63]While my naked fool
+[00:38.96]Fresh out of an icky, gooey womb
+[00:43.87]A woozy youth
+[00:49.42]Dopes upon her silky, smooth perfume
+[00:53.79]
+[00:54.68]Right, my little Pooh Bear, wanna take a chance?
+[00:59.88]Wanna sip the smooth air, kick it in the sand?
+[01:04.83]I'd say, "I told you so," but you just gonna cry
+[01:10.33]You just wanna know those peanut butter vibes
+[01:15.44]
+[01:15.66]My, my simple sir, this ain't gonna work
+[01:20.83]Mind my wicked words and tipsy-topsy slurs
+[01:26.14]I can't take this place, no, I can't take this place
+[01:31.41]I just wanna go where I can get some space
+[01:37.01]
+[01:36.62]Truth be told
+[01:41.91]I've been there, I've done this all before
+[01:46.82]I take your gloom
+[01:52.02]I cut it up and puff it into plumes
+[01:57.02]
+[01:57.61]Right, my little Pooh Bear, wanna take a chance?
+[02:02.94]Wanna sip the smooth air, kick it in the sand?
+[02:07.92]I'd say, "I told you so," but you just gonna cry
+[02:13.39]You just wanna know those peanut butter vibes
+[02:18.50]
+[02:18.66]My, my simple sir, this ain't gonna work
+[02:23.87]Mind my wicked words and tipsy-topsy slurs
+[02:29.11]I can't take this place, no, I can't take this place
+[02:34.33]I just wanna go where I can get some space
+[02:39.93]
+[02:49.38]Hold my hand and float back to the summertime
+[02:55.29]Tangled in the willows, now our tongues are tied
+[03:00.53]How can I believe you? How can I be nice?
+[03:05.81]Trippin' round the tree stumps in your summer smile
+[03:11.54]
+[03:21.55]Right, my little Pooh Bear, wanna take a chance?
+[03:26.80]Wanna sip the smooth air, kick it in the sand?
+[03:31.64]I'd say, "I told you so," but you just gonna cry
+[03:37.25]You just wanna know those peanut butter vibes
+[03:42.36]
+[03:42.54]My, my simple sir, this ain't gonna work
+[03:47.74]Mind my wicked words and tipsy-topsy slurs
+[03:53.04]I can't take this place, no, I can't take this place
+[03:58.28]I just wanna go where I can get some space
+[04:04.40] `;
+
 
 const TRACKS = [
   {title: "Heat Waves by Glass Animals", src: "assets/audio/Glass Animals - Heat Waves.mp3", cover: "https://i.scdn.co/image/ab67616d0000b273712701c5e263efc8726b1464", lrc: LRC_HW},
   {title: "Wonderful Nothing by Glass Animals", src: "assets/audio/Glass Animals Wonderful Nothing.mp3", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cd/57/49/cd574928-97af-234b-2099-539262e163ce/24UMGIM27646.rgb.jpg/3000x3000bb.webp", lrc: LRC_WN},
+  {title: "Gooey by Glass Animals", src: "assets/audio/Glass Animals - Gooey (Official Lyric Video).mp3", cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7iHFmn-c2z1OpKGjtu543j29UeiKJpz6J31cgNQOG-lVIh8C-WWc8BYA&s=10", lrc: LRC_G},
   { title: "Oh Yuh by Kempachii", src: "assets/audio/Oh Yuh.mp3", cover: "https://i.scdn.co/image/ab67616d0000b2730336936f44b52bcb0afa72fa", lrc: LRC_OY },
   { title: "My Way (2008 Remastered) by Frank Sinatra", src: "assets/audio/My Way (2008 Remastered).mp3", cover: "https://i.ytimg.com/vi/qQzdAsjWGPg/maxresdefault.jpg", lrc: LRC_MW },
   { title: "Peak Of Love by Andi  Haqq", src: "assets/audio/Aldi Haqq - peak of love (Lyrics).mp3", cover: "https://static.promediateknologi.id/crop/218x29:1026x586/1200x0/webp/photo/p1/380/2025/04/24/Screenshot-2025-04-24-144537-3253923618.png", lrc: LRC_POL },
