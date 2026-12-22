@@ -482,13 +482,141 @@ const LRC_TTP = `[00:00.00] ♪
 [04:11.50]Yeah, yeah, yeah
 [04:14.32] `;
 
+const LRC_POL = `[00:00.00] ♪
+[00:01.82]I can't define
+[00:05.09]When I look into your eyes
+[00:13.58]It may be weird, but it feels like
+[00:20.20]The time goes slow
+[00:27.81]I can't define
+[00:30.70]When I feel into your skin
+[00:39.43]It may be strange, but I promise that
+[00:46.19]It's the sweetest thing
+[00:54.67]Maybe we can't talk
+[00:58.82]But baby, we don't need it all
+[01:05.53]Cuz maybe we just find ourselves
+[01:12.15]In the peak of love
+[01:19.51]No need a vow
+[01:22.92]I can keep myself within
+[01:31.24]Your deepest love, your comfort zone, even your bad day
+[01:46.30]Maybe we can't talk
+[01:50.84]But baby, we don't need it all
+[01:57.23]Cuz maybe we just find ourselves
+[02:03.97]In the peak of love
+[02:25.51]You're my peak of love
+[02:30.84]But I can't define
+[02:34.32]When I look into your eyes
+[02:42.73]It may be weird, but it feels like
+[02:49.42]The time goes slow
+[02:57.64]Maybe we can't talk
+[03:02.29]But baby, we don't need it all
+[03:08.81]Cuz maybe we just find ourselves
+[03:15.19]In the peak of love
+[03:23.69]If We going wrong
+[03:28.55]Don't worry, it won't be so long
+[03:34.85]Cuz baby, We will find our home
+[03:41.39]In the peak of love
+[03:50.04] `;
 
+const LRC_MW = `[00:00.00] 
+[00:06.25]And now, the end is near
+[00:11.85]And so I face the final curtain
+[00:18.84]My friend, I'll say it clear
+[00:24.11]I'll state my case, of which I'm certain
+[00:31.14]I've lived a life that's full
+[00:37.00]I traveled each and every highway
+[00:43.50]And more, much more than this
+[00:48.90]I did it my way
+[00:56.36]Regrets, I've had a few
+[01:02.12]But then again, too few to mention
+[01:08.99]I did what I had to do
+[01:14.88]And saw it through without exemption
+[01:21.48]I planned each charted course
+[01:27.06]Each careful step along the byway
+[01:34.19]And more, much more than this
+[01:39.24]I did it my way
+[01:45.70]Yes, there were times, I'm sure you knew
+[01:52.53]When I bit off more than I could chew
+[01:58.70]But through it all, when there was doubt
+[02:05.24]I ate it up and spit it out
+[02:11.20]I faced it all, and I stood tall
+[02:17.75]And did it my way
+[02:23.61]I've loved, I've laughed and cried
+[02:30.01]I've had my fill, my share of losing
+[02:37.02]And now, as tears subside
+[02:42.74]I find it all so amusing
+[02:49.50]To think I did all that
+[02:55.69]And may I say, not in a shy way
+[03:02.64]Oh, no, oh, no, not me
+[03:08.52]I did it my way
+[03:13.72]For what is a man, what has he got?
+[03:20.88]If not himself, then he has naught
+[03:26.56]To say the things he truly feels
+[03:33.81]And not the words of one who kneels
+[03:40.59]The record shows I took the blows
+[03:47.17]And did it my way
+[03:57.77]
+[04:13.68]Yes, it was my way
+[04:25.91] `;
+
+const LRC_ISS = `[00:00.00] 
+[00:06.49]You could never know what it's like
+[00:12.60]Your blood, like winter, freezes just like ice
+[00:19.38]And there's a cold and lonely light that shines from you
+[00:26.08]You will wind up like
+[00:27.97]The wreck you hide behind that mask you use
+[00:34.36]
+[00:35.09]And did you think this fool could never win?
+[00:38.96]Well, look at me, I'm a-coming back again
+[00:44.66]I got a taste of love in a simple way
+[00:49.17]And if you need to know, while I'm still standing
+[00:52.99]You just fade away
+[00:56.39]
+[00:57.33]And don't you know
+[00:58.70]I'm still standing better than I ever did?
+[01:06.23]Looking like a true survivor
+[01:10.32]A-feelin' like a little kid
+[01:15.01]And I'm still standing after all this time
+[01:25.24]Picking up the pieces of my life
+[01:29.57]Without you on my mind
+[01:34.62]
+[01:46.48]Once, I never could have hoped to win
+[01:48.71]You starting down the road and leaving me again
+[01:51.53]The threats you made were meant to cut me down
+[01:54.02]And if our love was just a circus
+[01:56.30]You could be a clown by now
+[01:58.50]
+[01:59.40]You know I'm still standing better than I ever did
+[02:04.58]Looking like a true survivor, feeling like a little kid
+[02:10.67]I'm still standing after all this time
+[02:15.62]Picking up the pieces of my life without you on my mind
+[02:20.94]I'm still standing (Yeah, yeah, yeah)
+[02:26.35]I'm still standing (Yeah, yeah, yeah)
+[02:31.97]I'm still standing (Yeah, yeah, yeah)
+[02:37.41]I'm still standing (Yeah, yeah, yeah)
+[02:41.56]
+[02:56.28]And don't you know
+[02:57.39]I'm still standing better than I ever did?
+[03:02.09]A-lookin' like a true survivor, feeling like a little kid
+[03:08.18]And I'm still standing after all this time
+[03:13.14]Picking up the pieces of my life without you on my mind
+[03:17.89]
+[03:18.56]I'm still standing (Yeah, yeah, yeah)
+[03:24.02]I'm still standing (Yeah, yeah, yeah)
+[03:29.54]I'm still standing (Yeah, yeah, yeah)
+[03:35.05]I'm still standing (Yeah, yeah, yeah)
+[03:40.47]I'm still standing (Yeah, yeah, yeah)
+[03:45.98]I'm still standing (Yeah, yeah, yeah)
+[03:50.14] `;
 
 
 const TRACKS = [
   {title: "Heat Waves by Glass Animals", src: "assets/audio/Glass Animals - Heat Waves.mp3", cover: "https://i.scdn.co/image/ab67616d0000b273712701c5e263efc8726b1464", lrc: LRC_HW},
   {title: "Wonderful Nothing by Glass Animals", src: "assets/audio/Glass Animals Wonderful Nothing.mp3", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cd/57/49/cd574928-97af-234b-2099-539262e163ce/24UMGIM27646.rgb.jpg/3000x3000bb.webp", lrc: LRC_WN},
   { title: "Oh Yuh by Kempachii", src: "assets/audio/Oh Yuh.mp3", cover: "https://i.scdn.co/image/ab67616d0000b2730336936f44b52bcb0afa72fa", lrc: LRC_OY },
+  { title: "My Way (2008 Remastered) by Frank Sinatra", src: "assets/audio/My Way (2008 Remastered).mp3", cover: "https://i.ytimg.com/vi/qQzdAsjWGPg/maxresdefault.jpg", lrc: LRC_MW },
+  { title: "Peak Of Love by Andi  Haqq", src: "assets/audio/Aldi Haqq - peak of love (Lyrics).mp3", cover: "https://static.promediateknologi.id/crop/218x29:1026x586/1200x0/webp/photo/p1/380/2025/04/24/Screenshot-2025-04-24-144537-3253923618.png", lrc: LRC_POL },
+  { title: "I'm Still Standing by Taron Egerton", src: "assets/audio/I'm Still Standing (Extended) - Taron Egerton.mp3", cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdf1IVaVDuK9TQnM1iIpvakKHU8yJPekg0uX-2aQRcQkDoEygXJaH5BLw&s=10", },
+  { title: "Iqra' by Raim Laode", src: "assets/audio/Raim Laode - IQRO' (Official Lyric Video).mp3", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/87/da/83/87da8377-ecbc-b53f-9719-7fab3092fe80/3589989.jpg/800x800bb.jpg", },
   { title: "Starboy by The Weeknd", src: "assets/audio/Starboy.mp3", cover: "https://i.scdn.co/image/ab67616d0000b2734718e2b124f79258be7bc452", lrc: LRC_SB },
   { title: "MGMT - Time to Pretend by MGMT", src: "assets/audio/Time-to-Pretend.mp3", cover: "https://i.scdn.co/image/ab67616d0000b2737addf1f64798c10d3bd6b27c", lrc: LRC_TTP },
   { title: "Cahaya Akan Datang by BRUTAL HC", src: "assets/audio/cahayaakandatang.mp3", cover: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84478c7277dcd0c7b8d2146ca6" },
